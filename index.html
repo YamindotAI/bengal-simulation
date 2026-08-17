@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Computational Modeling of Colonial-Era Trade Policies and Their Impact on Bengal</title>
+
+  <meta
+    name="description"
+    content="An interactive educational simulation examining colonial-era trade policies and their effects on Bengal."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bengal Simulation" />
+  <meta property="og:description" content="Explore how colonial-era economic pressures interact with food access, industry, wages, and an alternate-history Bangladesh scenario." />
+  <meta property="og:image" content="bengal map.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ===================================================== -->
+  <!-- HERO -->
+  <!-- ===================================================== -->
+
+  <header class="hero">
+
+    <nav class="nav container">
+      <a href="#" class="brand">
+        <span class="brand-mark">ব</span>
+        <span class="brand-name">Bengal Simulation</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#simulation">Simulation</a>
+        <a href="#bangladesh-lab">Bangladesh Lab</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#history">History</a>
+        <a href="#methodology">Methodology</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner container">
+      <div class="hero-banner">
+        <div class="research-header">
+        </div>
+
+        <div class="hero-copy">
+          <h1>
+            Computational Modeling of<br>
+            Colonial-Era Trade Policies and<br>
+            Their Impact on Bengal
+          </h1>
+
+          <p class="hero-subtitle">What happens when history becomes interactive?</p>
+
+          <p class="hero-description">
+            Simulating the long-term impact of colonial economic policies on Bengal’s food security and industry through algorithms.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#simulation" class="btn btn-primary">
+              Run the Simulation
+            </a>
+
+            <a href="#methodology" class="btn btn-secondary">
+              How the Model Works
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- INTRO -->
+  <!-- ===================================================== -->
+
+  <section class="intro-section">
+
+    <div class="container intro-grid">
+
+      <div>
+        <span class="section-number">01</span>
+
+        <h2>
+          Before the simulation,
+          understand the question.
+        </h2>
+      </div>
+
+      <div class="intro-copy">
+
+        <p>
+          Bengal was historically famous for agriculture, international
+          commerce, and exceptionally fine cotton textiles, including the
+          muslin associated with Dhaka.
+        </p>
+
+        <p>
+          Colonial rule changed the institutions governing land, taxation,
+          trade, manufacturing, and access to resources.
+        </p>
+
+        <p>
+          This project asks a computational question:
+        </p>
+
+        <blockquote>
+          If we represent some of those pressures as variables, how do their
+          interactions change food access and local economic resilience over
+          time?
+        </blockquote>
+
+      </div>
+
+    </div>
+
+    <div class="container index-guide" aria-labelledby="indexGuideTitle">
+      <div class="index-guide-copy">
+        <span class="eyebrow dark">HOW TO READ THE RESULTS</span>
+        <h3 id="indexGuideTitle">An index is a comparison, not money or a percentage.</h3>
+        <p>
+          Every measure begins at <strong>100</strong>. Later values show how the
+          modeled condition compares with that starting point.
+        </p>
+      </div>
+
+      <div class="index-scale" aria-label="Example normalized index scale">
+        <div class="index-example index-example-low">
+          <strong>60</strong>
+          <span>40 points below the start</span>
+          <small>Conditions became weaker</small>
+        </div>
+        <div class="index-example index-example-base">
+          <strong>100</strong>
+          <span>The starting condition</span>
+          <small>This is the comparison baseline</small>
+        </div>
+        <div class="index-example index-example-high">
+          <strong>140</strong>
+          <span>40 points above the start</span>
+          <small>Conditions became stronger</small>
+        </div>
+      </div>
+
+      <p class="index-guide-note">
+        Example: a purchasing-power index of 70 means modeled households can
+        afford less than at the start. It does <strong>not</strong> mean that 70%
+        of people have food.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- SIMULATION -->
+  <!-- ===================================================== -->
+
+  <main id="simulation" class="simulation-section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="section-number">02</span>
+          <span class="eyebrow dark">INTERACTIVE MODEL</span>
+
+          <h2>Build your own Bengal scenario.</h2>
+
+          <p>
+            Adjust the policy environment and watch the simulated economy
+            respond.
+          </p>
+        </div>
+
+        <button id="resetButton" class="btn-reset">
+          Reset simulation
+        </button>
+
+      </div>
+
+
+      <!-- PRESETS -->
+
+      <div class="preset-section">
+
+        <div class="preset-label">
+          Start with a scenario
+        </div>
+
+        <div class="preset-grid">
+
+          <button class="preset-card" data-preset="baseline">
+            <span class="preset-icon">🌾</span>
+
+            <strong>Without colonial rule</strong>
+
+            <small>
+              Lower tax extraction and reduced external trade pressure
+            </small>
+          </button>
+
+
+          <button class="preset-card active" data-preset="colonial">
+            <span class="preset-icon">⚓</span>
+
+            <strong>Colonial pressure</strong>
+
+            <small>
+              Higher revenue extraction and imported textile competition
+            </small>
+          </button>
+
+
+          <button class="preset-card" data-preset="wartime">
+            <span class="preset-icon">⚠</span>
+
+            <strong>Wartime Bengal</strong>
+
+            <small>
+              Severe inflation and resource pressure
+            </small>
+          </button>
+
+
+          <button class="preset-card" data-preset="custom">
+            <span class="preset-icon">⚙</span>
+
+            <strong>Custom experiment</strong>
+
+            <small>
+              Change every variable yourself
+            </small>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="simulation-layout">
+
+
+        <!-- ================================================= -->
+        <!-- CONTROLS -->
+        <!-- ================================================= -->
+
+        <aside class="control-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <span class="panel-kicker">MODEL INPUTS</span>
+              <h3>Economic pressures</h3>
+            </div>
+
+            <div class="simulation-year">
+              15 years
+            </div>
+
+          </div>
+
+
+          <!-- LAND TAX -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="taxSlider">
+                  Land & Revenue Burden
+                </label>
+
+                <p>
+                  Pressure associated with rents, taxation, and revenue
+                  extraction.
+                </p>
+              </div>
+
+              <span id="taxValue" class="value-pill">55</span>
+            </div>
+
+            <input
+              id="taxSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="55"
+            />
+
+            <div class="range-labels">
+              <span>Low</span>
+              <span>Severe</span>
+            </div>
+
+          </div>
+
+
+          <!-- EXPORT -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="exportSlider">
+                  Export Pressure
+                </label>
+
+                <p>
+                  Share of locally produced resources pulled toward external
+                  markets.
+                </p>
+              </div>
+
+              <span id="exportValue" class="value-pill">50</span>
+            </div>
+
+            <input
+              id="exportSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+            />
+
+            <div class="range-labels">
+              <span>Local priority</span>
+              <span>Export priority</span>
+            </div>
+
+          </div>
+
+
+          <!-- IMPORT COMPETITION -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="importsSlider">
+                  Imported Textile Competition
+                </label>
+
+                <p>
+                  Competitive pressure placed on Bengal's local textile
+                  producers.
+                </p>
+              </div>
+
+              <span id="importsValue" class="value-pill">65</span>
+            </div>
+
+            <input
+              id="importsSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="65"
+            />
+
+            <div class="range-labels">
+              <span>Low</span>
+              <span>Dominant</span>
+            </div>
+
+          </div>
+
+
+          <!-- WAR -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="warSlider">
+                  Wartime Extraction
+                </label>
+
+                <p>
+                  Military procurement, transportation pressure, and wartime
+                  resource diversion.
+                </p>
+              </div>
+
+              <span id="warValue" class="value-pill">20</span>
+            </div>
+
+            <input
+              id="warSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="20"
+            />
+
+            <div class="range-labels">
+              <span>Peace</span>
+              <span>Total war</span>
+            </div>
+
+          </div>
+
+
+          <!-- PRICE INFLATION -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="inflationSlider">
+                  Food Price Inflation
+                </label>
+
+                <p>
+                  Speed at which staple-food prices rise relative to the
+                  starting year.
+                </p>
+              </div>
+
+              <span id="inflationValue" class="value-pill">35</span>
+            </div>
+
+            <input
+              id="inflationSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="35"
+            />
+
+            <div class="range-labels">
+              <span>Stable</span>
+              <span>Extreme</span>
+            </div>
+
+          </div>
+
+
+          <!-- WAGES -->
+
+          <div class="control-group">
+
+            <div class="control-header">
+              <div>
+                <label for="wageSlider">
+                  Wage Growth
+                </label>
+
+                <p>
+                  Ability of worker income to keep pace with economic change.
+                </p>
+              </div>
+
+              <span id="wageValue" class="value-pill">20</span>
+            </div>
+
+            <input
+              id="wageSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="20"
+            />
+
+            <div class="range-labels">
+              <span>Stagnant</span>
+              <span>Strong</span>
+            </div>
+
+          </div>
+
+        </aside>
+
+
+        <!-- ================================================= -->
+        <!-- OUTPUT -->
+        <!-- ================================================= -->
+
+        <section class="results-panel">
+
+          <div class="score-grid">
+
+
+            <article class="score-card">
+
+              <div class="score-top">
+                <span>Food Access</span>
+                <span class="score-icon">◎</span>
+              </div>
+
+              <strong id="foodScore">83</strong>
+
+              <div class="score-bar">
+                <span id="foodBar"></span>
+              </div>
+
+              <small id="foodStatus">
+                Healthy
+              </small>
+
+            </article>
+
+
+            <article class="score-card">
+
+              <div class="score-top">
+                <span>Textile Economy</span>
+                <span class="score-icon">⌁</span>
+              </div>
+
+              <strong id="industryScore">66</strong>
+
+              <div class="score-bar">
+                <span id="industryBar"></span>
+              </div>
+
+              <small id="industryStatus">
+                Stable
+              </small>
+
+            </article>
+
+
+            <article class="score-card">
+
+              <div class="score-top">
+                <span>Purchasing Power</span>
+                <span class="score-icon">৳</span>
+              </div>
+
+              <strong id="purchasingScore">63</strong>
+
+              <div class="score-bar">
+                <span id="purchasingBar"></span>
+              </div>
+
+              <small id="purchasingStatus">
+                Moderate
+              </small>
+
+            </article>
+
+
+            <article class="score-card">
+
+              <div class="score-top">
+                <span>Economic Resilience</span>
+                <span class="score-icon">◇</span>
+              </div>
+
+              <strong id="resilienceScore">74</strong>
+
+              <div class="score-bar">
+                <span id="resilienceBar"></span>
+              </div>
+
+              <small id="resilienceStatus">
+                Moderate
+              </small>
+
+            </article>
+
+          </div>
+
+
+          <!-- CHART -->
+
+          <article class="chart-card">
+
+            <div class="chart-header">
+
+              <div>
+                <span class="panel-kicker">
+                  15-YEAR SIMULATION
+                </span>
+
+                <h3>
+                  Economic trajectory
+                </h3>
+              </div>
+
+              <div class="chart-toggle">
+
+                <button
+                  class="chart-mode active"
+                  data-chart-mode="all"
+                >
+                  All
+                </button>
+
+                <button
+                  class="chart-mode"
+                  data-chart-mode="food"
+                >
+                  Food
+                </button>
+
+                <button
+                  class="chart-mode"
+                  data-chart-mode="industry"
+                >
+                  Industry
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="chart-container">
+              <canvas id="economyChart"></canvas>
+            </div>
+
+          </article>
+
+
+          <!-- WHY -->
+
+          <article class="explanation-card">
+
+            <div class="explanation-header">
+
+              <div>
+                <span class="panel-kicker">
+                  MODEL INTERPRETATION
+                </span>
+
+                <h3>Why did the result change?</h3>
+              </div>
+
+              <span class="spark">✦</span>
+
+            </div>
+
+            <div
+              id="explanationList"
+              class="explanation-list"
+            ></div>
+
+          </article>
+
+        </section>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- ===================================================== -->
+  <!-- COUNTERFACTUAL -->
+  <!-- ===================================================== -->
+
+  <section class="counterfactual-section">
+
+    <div class="container">
+
+      <div class="section-heading light-heading">
+
+        <div>
+          <span class="section-number light">03</span>
+          <span class="eyebrow">COUNTERFACTUAL LAB</span>
+
+          <h2>
+            Change one thing.
+            See what happens.
+          </h2>
+        </div>
+
+      </div>
+
+
+      <div class="counterfactual-grid">
+
+        <div class="counterfactual-copy">
+
+          <p>
+            Historical research often asks counterfactual questions:
+          </p>
+
+          <blockquote>
+            What might have happened if one policy condition had been
+            different?
+          </blockquote>
+
+          <p>
+            Choose an experiment. The model compares your current simulation
+            against an alternative scenario.
+          </p>
+
+          <div class="experiment-list">
+
+            <button
+              class="experiment-button active"
+              data-experiment="exports"
+            >
+              Reduce export pressure by 40%
+            </button>
+
+            <button
+              class="experiment-button"
+              data-experiment="tax"
+            >
+              Reduce revenue burden by 40%
+            </button>
+
+            <button
+              class="experiment-button"
+              data-experiment="inflation"
+            >
+              Cut food inflation in half
+            </button>
+
+            <button
+              class="experiment-button"
+              data-experiment="wages"
+            >
+              Increase wage growth
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison-card">
+
+          <div class="comparison-heading">
+
+            <span>YEAR 15</span>
+
+            <h3 id="experimentTitle">
+              What if export pressure were lower?
+            </h3>
+
+          </div>
+
+          <div class="comparison-row">
+
+            <div>
+              <span>Current Scenario</span>
+              <strong id="currentFood">83</strong>
+              <small>Food Access</small>
+            </div>
+
+            <div class="comparison-arrow">
+              →
+            </div>
+
+            <div>
+              <span>Alternative</span>
+              <strong id="alternativeFood">83</strong>
+              <small>Food Access</small>
+            </div>
+
+          </div>
+
+          <div
+            id="comparisonMessage"
+            class="comparison-message"
+          >
+            Reducing export pressure leaves more resources in the modeled
+            domestic economy.
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- PRESENT-DAY ALTERNATE HISTORY -->
+  <!-- ===================================================== -->
+
+  <section id="bangladesh-lab" class="bangladesh-lab-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="section-number">04</span>
+          <span class="eyebrow dark">ALTERNATE-HISTORY PLAYGROUND</span>
+          <h2>What might Bangladesh look like today?</h2>
+          <p>
+            Explore an imagined present in which less economic capacity was
+            lost under British colonial rule and more of it was reinvested
+            locally.
+          </p>
+        </div>
+      </div>
+
+      <div class="bangladesh-lab-grid">
+        <div class="modern-controls">
+          <div class="modern-control">
+            <div class="control-header">
+              <div>
+                <label for="harmAvoidedSlider">Colonial harm avoided</label>
+                <p>How much modeled extraction and industrial damage does not occur?</p>
+              </div>
+              <span id="harmAvoidedValue" class="value-pill">50%</span>
+            </div>
+            <input id="harmAvoidedSlider" type="range" min="0" max="100" value="50" />
+          </div>
+
+          <div class="modern-control">
+            <div class="control-header">
+              <div>
+                <label for="reinvestmentSlider">Local industrial reinvestment</label>
+                <p>How strongly are textiles, infrastructure, and local businesses supported?</p>
+              </div>
+              <span id="reinvestmentValue" class="value-pill">50%</span>
+            </div>
+            <input id="reinvestmentSlider" type="range" min="0" max="100" value="50" />
+          </div>
+
+          <div class="modern-control">
+            <div class="control-header">
+              <div>
+                <label for="socialInvestmentSlider">Education and public investment</label>
+                <p>How much additional capacity goes into health, education, and food systems?</p>
+              </div>
+              <span id="socialInvestmentValue" class="value-pill">50%</span>
+            </div>
+            <input id="socialInvestmentSlider" type="range" min="0" max="100" value="50" />
+          </div>
+
+          <div class="modern-control">
+            <div class="control-header">
+              <div>
+                <label for="projectionYearsSlider">Time for gains to accumulate</label>
+                <p>A longer period allows modeled investments to compound.</p>
+              </div>
+              <span id="projectionYearsValue" class="value-pill">50 years</span>
+            </div>
+            <input id="projectionYearsSlider" type="range" min="10" max="75" step="5" value="50" />
+          </div>
+
+          <button id="modernResetButton" class="btn-reset">Reset playground</button>
+        </div>
+
+        <div class="modern-results" aria-live="polite">
+          <div class="modern-results-heading">
+            <span>OBSERVED DATA vs MODELED ALTERNATE HISTORY</span>
+            <h3>Bangladesh today—and one possible alternative</h3>
+          </div>
+
+          <div id="modernStatGrid" class="modern-stat-grid"></div>
+
+          <p id="modernNarrative" class="modern-narrative"></p>
+          <p class="model-caution">
+            This is a speculative learning tool—not a forecast, a measurement
+            of Bangladesh's current economy, or a claim that history had only
+            one possible outcome. Values compare scenarios inside this model.
+          </p>
+
+          <div id="modernDataSources" class="modern-data-sources"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- TIMELINE -->
+  <!-- ===================================================== -->
+
+  <section id="timeline" class="timeline-section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="section-number">05</span>
+          <span class="eyebrow dark">HISTORICAL CONTEXT</span>
+
+          <h2>
+            Bengal through time.
+          </h2>
+
+          <p>
+            The simulation simplifies history. The real story spans centuries.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div
+        id="timelineContainer"
+        class="timeline"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- KNOWLEDGE -->
+  <!-- ===================================================== -->
+
+  <section id="history" class="knowledge-section">
+
+    <div class="container">
+
+      <div class="knowledge-heading">
+
+        <span class="section-number light">06</span>
+        <span class="eyebrow">EXPLORE THE HISTORY</span>
+
+        <h2>
+          Four ideas behind the model.
+        </h2>
+
+      </div>
+
+
+      <div
+        id="knowledgeGrid"
+        class="knowledge-grid"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- MUSLIN -->
+  <!-- ===================================================== -->
+
+  <section class="muslin-section">
+
+    <div class="container muslin-grid">
+
+      <div class="muslin-art">
+        <img
+          src="Renaldis_muslin_woman.jpg"
+          alt="Portrait of a woman in muslin clothing"
+        />
+
+        <div class="thread thread-a"></div>
+        <div class="thread thread-b"></div>
+        <div class="thread thread-c"></div>
+
+        <span class="muslin-label">
+          MUSLIN
+        </span>
+      </div>
+
+
+      <div class="muslin-copy">
+
+        <span class="eyebrow dark">
+          THE TEXTILE STORY
+        </span>
+
+        <h2>
+          Why does muslin matter?
+        </h2>
+
+        <p>
+          Bengal's textile economy was not simply a collection of factories.
+          It was an ecosystem of farmers, spinners, weavers, merchants, skills,
+          and international markets.
+        </p>
+
+        <p>
+          Fine cotton textiles from Bengal were internationally renowned.
+          During the colonial period, industrial production in Britain and
+          changing trade structures dramatically altered the competitive
+          environment facing Bengal's handloom producers.
+        </p>
+
+        <div class="muslin-stat">
+
+          <strong>One lesson:</strong>
+
+          <span>
+            Economic systems are networks. A shock to trade can affect
+            employment, wages, purchasing power, and ultimately food access.
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- METHODOLOGY -->
+  <!-- ===================================================== -->
+
+  <section
+    id="methodology"
+    class="methodology-section"
+  >
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="section-number">07</span>
+          <span class="eyebrow dark">UNDER THE HOOD</span>
+
+          <h2>
+            How the algorithm works.
+          </h2>
+
+          <p>
+            This site contains two different models: a 15-year historical
+            teaching simulation and a present-day Bangladesh alternate-history
+            calculator. Their outputs and evidence levels are not the same.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="algorithm-details">
+        <article class="algorithm-panel">
+          <span class="panel-kicker">MODEL A · HISTORICAL SIMULATION</span>
+          <h3>Year-by-year equations</h3>
+          <p>
+            Slider values are divided by 100. Each new value is calculated
+            from the previous simulated year. All coefficients below are
+            educational assumptions.
+          </p>
+          <div class="equation-list">
+            <code>Agricultural growth = 0.015 − (tax × 0.012 + war × 0.014)</code>
+            <code>Domestic food = food supply × (1 − exports × 0.018 − war × 0.018)</code>
+            <code>Food inflation = 0.01 + inflation × 0.075 + scarcity × 0.06 + war × 0.035</code>
+            <code>Industry growth = 0.025 − (imports × 0.06 + tax × 0.018 + war × 0.018)</code>
+            <code>Employment = industry × 0.60 + domestic food × 0.25 + 15</code>
+            <code>Wage growth = 0.004 + wages × 0.045 × employment factor</code>
+            <code>Purchasing power = wage index ÷ food-price index × 100</code>
+            <code>Food access = domestic food × 0.45 + purchasing power × 0.55</code>
+            <code>Resilience = food access × 0.35 + purchasing power × 0.25 + industry × 0.20 + employment × 0.20</code>
+          </div>
+          <p>
+            Domestic food cannot fall below 35% of food supply. General
+            indices are bounded from 0–200; wage and food-price series from
+            0–500; final summary cards from 0–100.
+          </p>
+        </article>
+
+        <article class="algorithm-panel">
+          <span class="panel-kicker">MODEL B · BANGLADESH ALTERNATE HISTORY</span>
+          <h3>Observed baseline plus scenario adjustment</h3>
+          <p>
+            Observed BBS and World Bank statistics never move. The sliders
+            change only the modeled comparison. Values are first converted
+            from 0–100 sliders to decimals between 0 and 1.
+          </p>
+          <div class="equation-list">
+            <code>Time factor = selected years ÷ 75</code>
+            <code>Scenario factor = time × (harm avoided × 0.45 + local reinvestment × 0.35 + public investment × 0.20)</code>
+            <code>Unemployment = observed rate × (1 − scenario factor × 0.45)</code>
+            <code>Poverty = observed rate × (1 − scenario factor × 0.65)</code>
+            <code>GDP per person = observed PPP GDP × (1 + scenario factor × 0.90)</code>
+            <code>Manufacturing share = observed share + scenario factor × 12 percentage points</code>
+          </div>
+          <p>
+            The calculator floors unemployment at 1.5% and poverty at 2%.
+            Sensitivity bands multiply modeled unemployment by 0.80–1.25,
+            poverty by 0.80–1.20, GDP by 0.85–1.15, and manufacturing by
+            0.90–1.10. These are transparent stress tests, not estimated
+            probabilities.
+          </p>
+        </article>
+      </div>
+
+      <div class="worked-example">
+        <span class="panel-kicker">REPRODUCIBLE WORKED EXAMPLE</span>
+        <h3>Default Bangladesh playground settings</h3>
+        <p>
+          With all three policy sliders at 50 and time at 50 years:
+          <code>scenario factor = (50 ÷ 75) × (0.50 × 0.45 + 0.50 × 0.35 + 0.50 × 0.20) = 0.333</code>.
+          Poverty therefore becomes
+          <code>18.7 × (1 − 0.333 × 0.65) = 14.6%</code>, while GDP per person becomes
+          <code>$9,747 × (1 + 0.333 × 0.90) = $12,671</code> after rounding.
+        </p>
+      </div>
+
+      <div class="evidence-key">
+        <div><strong>Observed</strong><span>Published BBS or World Bank statistic</span></div>
+        <div><strong>Modeled</strong><span>Output of the documented assumptions</span></div>
+        <div><strong>Sensitivity band</strong><span>A fixed stress-test range, not a confidence interval</span></div>
+      </div>
+
+
+      <div class="method-grid">
+
+
+        <article class="method-card">
+
+          <span class="method-number">1</span>
+
+          <h3>Start with normalized indices</h3>
+
+          <p>
+            Food supply, textile strength, wages, prices, and resilience begin
+            from a baseline value of 100.
+          </p>
+
+        </article>
+
+
+        <article class="method-card">
+
+          <span class="method-number">2</span>
+
+          <h3>Apply policy pressure</h3>
+
+          <p>
+            Slider values are converted to yearly pressure coefficients between
+            0 and 1.
+          </p>
+
+        </article>
+
+
+        <article class="method-card">
+
+          <span class="method-number">3</span>
+
+          <h3>Update each simulated year</h3>
+
+          <p>
+            The algorithm recalculates food, prices, wages, and industry using
+            the previous year's values.
+          </p>
+
+        </article>
+
+
+        <article class="method-card">
+
+          <span class="method-number">4</span>
+
+          <h3>Measure the interaction</h3>
+
+          <p>
+            Purchasing power depends on both wages and prices, demonstrating
+            why food access cannot be represented by food quantity alone.
+          </p>
+
+        </article>
+
+      </div>
+
+
+      <div class="formula-card">
+
+        <div class="formula-copy">
+
+          <span class="panel-kicker">
+            EXAMPLE MODEL
+          </span>
+
+          <h3>
+            Food access is not just food supply.
+          </h3>
+
+          <p>
+            A population can experience severe hunger even when food still
+            exists if prices rise faster than people's ability to purchase it.
+          </p>
+
+        </div>
+
+
+        <div class="formula">
+
+          <span>Purchasing Power</span>
+
+          <strong>=</strong>
+
+          <div class="fraction">
+            <span>Worker Wage Index</span>
+            <hr />
+            <span>Food Price Index</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="model-warning">
+
+        <div class="warning-symbol">
+          !
+        </div>
+
+        <div>
+          <strong>
+            Important methodological limitation
+          </strong>
+
+          <p>
+            The numerical coefficients in this version are educational
+            assumptions. They demonstrate interactions between variables but
+            should not be interpreted as measured estimates of the historical
+            effect of British policies.
+          </p>
+
+          <p>
+            The present-day observed column uses published data, but the
+            alternate-history effects and sensitivity bands are still
+            educational assumptions. They are not causal estimates,
+            forecasts, or statistical confidence intervals. A research-grade
+            version must estimate parameters from historical datasets,
+            comparison regions, and archival evidence.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- SOURCES -->
+  <!-- ===================================================== -->
+
+  <section class="sources-section">
+
+    <div class="container">
+
+      <div class="sources-heading">
+        <span class="eyebrow dark">
+          FURTHER READING
+        </span>
+
+        <h2>
+          History deserves sources.
+        </h2>
+      </div>
+
+
+      <div
+        id="sourcesGrid"
+        class="sources-grid"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================== -->
+  <!-- FOOTER -->
+  <!-- ===================================================== -->
+
+  <footer class="footer">
+
+    <div class="container footer-grid">
+
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark">ব</span>
+          <span class="brand-name">Bengal Simulation</span>
+        </div>
+
+        <p>
+          A computational history experiment.
+        </p>
+      </div>
+
+
+      <div class="footer-note">
+        Built as an educational exploration of history, economics, and
+        computer science.
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="data.js"></script>
+  <script src="simulation.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
